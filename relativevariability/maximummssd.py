@@ -8,9 +8,7 @@ from relativevariability.scale import mark_missing, prepare
 LOW, HIGH, MIDDLE, GAP = range(4)
 
 
-def maximum_mssd(
-    data: list[int | float], scale_min: int | float, scale_max: int | float
-) -> float:
+def maximum_mssd(data: list[int | float], scale_min: float, scale_max: float) -> float:
     """Calculate the maximum possible Mean Squared Successive Differences (MSSD) of data with the same mean, length and gaps, on a scale from scale_min to scale_max.
 
     A missing value is a gap: there is no successive difference across it.

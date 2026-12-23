@@ -1,4 +1,5 @@
 import pytest
+
 from relativevariability import maximum_sd
 
 

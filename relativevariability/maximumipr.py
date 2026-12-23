@@ -1,10 +1,10 @@
 def maximum_ipr(
-    data_mean: int | float,
-    data_min: int | float,
-    data_max: int | float,
+    data_mean: float,
+    data_min: float,
+    data_max: float,
     data_len: int,
-    percentile_1: int | float,
-    percentile_2: int | float,
+    percentile_1: float,
+    percentile_2: float,
 ) -> float:
     """Calculate the maximum possible Interpercentile Range (IPR) of data with the given mean and length, on a scale from data_min to data_max.
 

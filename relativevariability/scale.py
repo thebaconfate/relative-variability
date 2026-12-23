@@ -19,7 +19,7 @@ def drop_missing(data: Iterable[int | float | None]) -> list[int | float]:
 
 
 def check_input(
-    data: Iterable[int | float | None], scale_min: int | float, scale_max: int | float
+    data: Iterable[int | float | None], scale_min: float, scale_max: float
 ) -> None:
     """Raise a ValueError if the scale is invalid or if the data doesn't fit on it. Missing values are ignored.
 
@@ -36,9 +36,7 @@ def check_input(
         )
 
 
-def check_output(
-    data_mean: int | float, scale_min: int | float, scale_max: int | float
-) -> None:
+def check_output(data_mean: float, scale_min: float, scale_max: float) -> None:
     """Warn that a relative variability is NaN, and explain why. Only call this when it is."""
     if math.isnan(data_mean):
         reason = " There are no non-missing values."
@@ -55,7 +53,7 @@ def check_output(
 
 
 def prepare(
-    data: Iterable[int | float | None], scale_min: int | float, scale_max: int | float
+    data: Iterable[int | float | None], scale_min: float, scale_max: float
 ) -> list[int | float]:
     """Drop missing values and check that the rest fits the scale. See check_input."""
     values = drop_missing(data)
@@ -69,8 +67,8 @@ def relative(
     value: float,
     maximum: float,
     values: list[int | float],
-    scale_min: int | float,
-    scale_max: int | float,
+    scale_min: float,
+    scale_max: float,
 ) -> float:
     """Divide a variability by its maximum. Returns NaN with a warning if the maximum is 0, which happens when every value sits on the same end of the scale."""
     if maximum == 0:

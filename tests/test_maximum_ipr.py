@@ -1,6 +1,8 @@
 import math
 import statistics
+
 import pytest
+
 from relativevariability import maximum_ipr
 
 
