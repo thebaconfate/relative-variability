@@ -10,6 +10,11 @@ from relativevariability.relativesd import relative_sd
 from relativevariability.updateusefill import update_use_fill
 from relativevariability.maximumsd import maximum_sd
 from relativevariability.maximumipr import maximum_ipr
+from relativevariability.maximumiqr import maximum_iqr
+from relativevariability.maximumrange import maximum_range
+from relativevariability.relativevar import relative_var
+from relativevariability.relativeiqr import relative_iqr
+from relativevariability.relativerange import relative_range
 
 __all__: list[str] = [
     "ipr",
@@ -24,4 +29,9 @@ __all__: list[str] = [
     "update_use_fill",
     "maximum_sd",
     "maximum_ipr",
+    "maximum_iqr",
+    "maximum_range",
+    "relative_var",
+    "relative_iqr",
+    "relative_range",
 ]

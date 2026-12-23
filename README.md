@@ -2,6 +2,22 @@
 
 This package is a Python implementation of the [relative variability package](https://github.com/seanchrismurphy/relativeVariability) written in R. The original package was published [here](https://ppw.kuleuven.be/okp/software/relative_variability/) by Mestdagh et al, accompanying [this](https://ppw.kuleuven.be/okp/software/relative_variability/) paper.
 
-Note that some of the functions are not literally translated from R to python but rather implemented in a way that is more pythonic. Some may require less arguments and will infer the removed parameters from the given data rather than requiring them to be passed explicitly. This is done to make the package more user-friendly and to reduce the need for input checking and error handling.
+Note that some of the functions are not literally translated from R to python but rather implemented in a way that is more pythonic. Some require fewer arguments, because they calculate the mean and the length from the given data. This is done to make the package more user-friendly and to reduce the need for input checking and error handling.
 
-Notte that not all functions have not been ported yet due to lack of time. Use this package at your own risk. 
+Notte that not all functions have not been ported yet due to lack of time. Use this package at your own risk.
+
+## Scale limits
+
+Relative variability compares the variability of your data with the highest variability that is possible given its mean. That depends on the scale you measured on, so the `relative_*` functions, `maximum_var` and `maximum_sd` need its limits:
+
+```python
+from relativevariability import relative_sd
+
+relative_sd([2, 2, 3, 2, 2, 2, 3, 2], scale_min=1, scale_max=7)  # 0.195
+```
+
+Pass the lowest and highest values that were possible, not the lowest and highest values in your data. If the scale is open on one side, use `math.inf` or `-math.inf` for that side.
+
+## Comparison with R
+
+`tests/test_against_r.py` compares the functions with answers from the original R package, which are stored in `tests/r_reference/reference.csv`. You don't need R to run the tests. To add cases or functions, see `tests/r_reference/generate.R`.
