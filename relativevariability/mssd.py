@@ -1,16 +1,10 @@
-from numbers import Real
-
 import numpy as np
 
+from relativevariability.scale import Data, mark_missing
 
-def mssd(data_list: list[int | float]) -> float:
-    """Calculate the Mean Squared Successive Differences (MSSD) of a list of data. Returns the average of the squared differences between successive data points."""
-    if isinstance(data_list, list):
-        data_list = [x if isinstance(x, Real) else np.nan for x in data_list]
-    elif isinstance(data_list, np.ndarray):
-        data_list = [x if isinstance(x, Real) else np.nan for x in data_list.tolist()]
-    else:
-        raise TypeError("Data must be a list or numpy array with numbers")
-    diffs = np.diff(np.array(data_list))
+
+def mssd(data_list: Data) -> float:
+    """Calculate the Mean Squared Successive Differences (MSSD) of a list of data. Returns the average of the squared differences between successive data points. A missing value is a gap: there is no successive difference across it."""
+    diffs = np.diff(np.array(mark_missing(data_list), dtype=float))
     diffs = diffs[~np.isnan(diffs)]
-    return np.mean(diffs**2)
+    return float(np.mean(diffs**2))

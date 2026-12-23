@@ -22,6 +22,20 @@ Pass the lowest and highest values that were possible, not the lowest and highes
 
 Missing values (`None` and `nan`) are ignored. For the MSSD and RMSSD they are gaps in the series: no successive difference is calculated across them, and the maximum takes them into account. This differs from `relativeMSSD` in R, which ignores the gaps when it calculates the maximum. `relativeRMSSD` in R doesn't, so in Python `relative_mssd` is always the square of `relative_rmssd`.
 
+## NumPy
+
+The data can be a list, a tuple or a one-dimensional NumPy array, including a masked array. The results are plain Python numbers. For the rows or columns of a two-dimensional array, use `numpy.apply_along_axis`:
+
+```python
+import numpy as np
+from relativevariability import relative_sd
+
+data = np.array([[2, 3, 6, 5], [1, 7, 1, 4]])
+np.apply_along_axis(
+    relative_sd, 1, data, scale_min=1, scale_max=7
+)  # one result per row
+```
+
 ## Comparison with R
 
 `tests/test_against_r.py` compares the functions with answers from the original R package, which are stored in `tests/r_reference/reference.csv`. You don't need R to run the tests. To add cases or functions, see `tests/r_reference/generate.R`.

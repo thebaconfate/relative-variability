@@ -1,11 +1,9 @@
 from relativevariability.maximumrmssd import maximum_rmssd
 from relativevariability.rmssd import rmssd
-from relativevariability.scale import mark_missing, prepare, relative
+from relativevariability.scale import Data, Number, mark_missing, prepare, relative
 
 
-def relative_rmssd(
-    data: list[int | float], scale_min: float, scale_max: float
-) -> float:
+def relative_rmssd(data: Data, scale_min: Number, scale_max: Number) -> float:
     """Calculate the Root Mean Squared Successive Differences (RMSSD) of the data relative to the maximum possible RMSSD given its mean, on a scale from scale_min to scale_max. A missing value is a gap: there is no successive difference across it."""
     series = mark_missing(data)
     values = prepare(series, scale_min, scale_max)

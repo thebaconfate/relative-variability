@@ -3,17 +3,18 @@ from itertools import pairwise
 
 import numpy as np
 
-from relativevariability.scale import mark_missing, prepare
+from relativevariability.scale import Data, Number, mark_missing, prepare, to_python
 
 LOW, HIGH, MIDDLE, GAP = range(4)
 
 
-def maximum_mssd(data: list[int | float], scale_min: float, scale_max: float) -> float:
+def maximum_mssd(data: Data, scale_min: Number, scale_max: Number) -> float:
     """Calculate the maximum possible Mean Squared Successive Differences (MSSD) of data with the same mean, length and gaps, on a scale from scale_min to scale_max.
 
     A missing value is a gap: there is no successive difference across it.
 
     The MSSD is highest when every value sits on one end of the scale, except for at most one value in between. The mean determines how many values sit on each end, so only their order is left to find. This goes through the series once and tracks the best sum so far for every number of high values used. The time it takes grows with the square of the length of the data."""
+    scale_min, scale_max = to_python(scale_min), to_python(scale_max)
     series = mark_missing(data)
     values = prepare(series, scale_min, scale_max)
     present = [not math.isnan(x) for x in series]
