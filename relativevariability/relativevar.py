@@ -9,6 +9,5 @@ def relative_var(
 ) -> float:
     """Calculate the variance of the data relative to the maximum possible variance given its mean, on a scale from scale_min to scale_max. Missing values are ignored."""
     values = prepare(data, scale_min, scale_max)
-    return relative(
-        statistics.variance(values), maximum_var(values, scale_min, scale_max)
-    )
+    max_var: float = maximum_var(values, scale_min, scale_max)
+    return relative(statistics.variance(values), max_var, values, scale_min, scale_max)

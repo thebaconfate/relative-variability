@@ -47,6 +47,9 @@ rows <- lapply(cases, function(case) {
   values <- x[!is.na(x)]
   m <- mean(values)
   n <- length(values)
+  # The lengths of the runs of values between the gaps.
+  runs <- rle(is.na(x))
+  runs <- runs$lengths[!runs$values]
   # The package warns whenever it returns NaN, which is expected here.
   answers <- suppressWarnings(list(
     ipr_10_90 = IPR(x, 0.1, 0.9),
@@ -58,10 +61,14 @@ rows <- lapply(cases, function(case) {
     maximum_sd = maximumSD(m, lo, hi, n),
     maximum_iqr = maximumIQR(m, lo, hi, n),
     maximum_range = maximumRANGE(m, lo, hi, n),
+    maximum_mssd = maximumMSSD(m, lo, hi, runs),
+    maximum_rmssd = maximumRMSSD(m, lo, hi, runs),
     relative_var = relativeVAR(x, lo, hi),
     relative_sd = relativeSD(x, lo, hi),
     relative_iqr = relativeIQR(x, lo, hi),
-    relative_range = relativeRANGE(x, lo, hi)
+    relative_range = relativeRANGE(x, lo, hi),
+    relative_mssd = relativeMSSD(x, lo, hi),
+    relative_rmssd = relativeRMSSD(x, lo, hi)
   ))
   data.frame(
     kind = case$kind, scale_min = number(lo), scale_max = number(hi),

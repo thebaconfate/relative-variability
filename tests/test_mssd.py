@@ -20,6 +20,10 @@ def test_mssd_np_array():
     assert mssd(np.array([1, 2, 3, 4, 5])) == pytest.approx(1)
 
 
+def test_mssd_numpy_numbers():
+    assert mssd([np.int64(1), np.int64(2), np.float32(4)]) == pytest.approx(2.5)
+
+
 def test_mssd_error():
     with pytest.raises(TypeError):
         mssd("string")
