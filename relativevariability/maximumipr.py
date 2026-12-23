@@ -6,7 +6,11 @@ def maximum_ipr(
     percentile_1: int | float,
     percentile_2: int | float,
 ) -> float:
-    """Calculate the maximum Interpercentile Range (IPR) of a list of data. Returns the maximum possible value of the Interpercentile Range. Expects the mean of the data, the minimum of the data, the max of the data. The length of the data (which obviously must be a positive integer), and the two percentiles (which must be between 0 and 1)."""
+    """Calculate the maximum possible Interpercentile Range (IPR) of data with the given mean and length, on a scale from data_min to data_max.
+
+    data_min and data_max are the lowest and highest values the measurement could take, not the lowest and highest values that were observed.
+
+    percentile_1 and percentile_2 are not percentiles between 0 and 1, but the positions of the lower and upper percentile in the sorted data, counting from 1. For the 25th and 75th percentile, pass math.ceil(0.25 * data_len) and math.ceil(0.75 * data_len)."""
     if data_mean == data_min or data_mean == data_max:
         return 0
     if abs(data_min) > abs(data_max):
