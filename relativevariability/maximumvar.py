@@ -1,31 +1,30 @@
 import math
 import statistics
-from typing import Union
+
+from relativevariability.scale import prepare
 
 
-
-def maximum_var(data: list[Union[int, float]]) -> float:
-    """Calculate the maximum variability of a list of data. Returns the maximum value minus the minimum value."""
-    data_max: int | float = max(data)
-    data_min: int | float = min(data)
-    data_mean: float = statistics.mean(data)
-    data_len: int = len(data)
-    if data_mean == data_min or data_mean == data_max:
+def maximum_var(
+    data: list[int | float], scale_min: int | float, scale_max: int | float
+) -> float:
+    """Calculate the maximum possible variance of data with the same mean and length, on a scale from scale_min to scale_max. Missing values are ignored."""
+    values = prepare(data, scale_min, scale_max)
+    data_mean: float = statistics.mean(values)
+    data_len: int = len(values)
+    if data_mean == scale_min or data_mean == scale_max:
         return 0
-    if abs(data_min) > abs(data_max):
-        tmp: int | float = data_min
-        data_min = data_max
-        data_max = tmp
+    # Work from the end of the scale closest to 0, so that the other may be infinite.
+    if abs(scale_min) > abs(scale_max):
+        scale_min, scale_max = scale_max, scale_min
     n_max: int = math.floor(
-        (data_len * data_mean - data_len * data_min) / (data_max - data_min)
+        (data_len * data_mean - data_len * scale_min) / (scale_max - scale_min)
     )
     n_min: int = data_len - (1 + n_max)
     if n_max == 0:
-        data_max = 0
-    middle: float = data_len * data_mean - n_min * data_min - n_max * data_max
-    max_var: float = (
-        n_min * (data_min - data_mean) ** 2
-        + n_max * (data_max - data_mean) ** 2
+        scale_max = 0
+    middle: float = data_len * data_mean - n_min * scale_min - n_max * scale_max
+    return (
+        n_min * (scale_min - data_mean) ** 2
+        + n_max * (scale_max - data_mean) ** 2
         + (data_mean - middle) ** 2
     ) / (data_len - 1)
-    return max_var

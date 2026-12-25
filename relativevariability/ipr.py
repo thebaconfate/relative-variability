@@ -1,17 +1,20 @@
 from typing import Union
 import math
 
+from relativevariability.scale import drop_missing
+
 
 def ipr(
     data_list: list[Union[int, float]], percentile_1: float, percentile_2: float
 ) -> float:
-    """Calculate the Interpercentile Range (IPR) of a list of data. Returns value at percentile_2 minus value at percentile_1. Swaps percentiles if percentile_1 > percentile_2. Raises ValueError if percentiles are not between 0 and 1."""
+    """Calculate the Interpercentile Range (IPR) of a list of data. Returns value at percentile_2 minus value at percentile_1. Swaps percentiles if percentile_1 > percentile_2. Raises ValueError if percentiles are not between 0 and 1. Missing values are ignored."""
     if percentile_1 < 0 or percentile_1 > 1 or percentile_2 < 0 or percentile_2 > 1:
         raise ValueError("Percentile values must be between 0 and 1.")
     if percentile_1 > percentile_2:
         tmp: float = percentile_1
         percentile_1 = percentile_2
         percentile_2 = tmp
+    data_list = drop_missing(data_list)
     data_len: int = len(data_list)
     percentile_1_idx: int = max(0, math.ceil(percentile_1 * data_len) - 1)
     percentile_2_idx: int = max(0, math.ceil(percentile_2 * data_len) - 1)
