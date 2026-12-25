@@ -98,3 +98,30 @@ def test_tuple(function):
 def test_text(function, data):
     with pytest.raises(TypeError):
         function(data)
+
+
+# np.float32(0.1) is slightly higher than 0.1, and np.float32(0.7) slightly lower than 0.7.
+@pytest.mark.parametrize("as_data", [np.array, list], ids=["array", "list"])
+@pytest.mark.parametrize("limit", [0.1, 0.3, 0.7])
+@pytest.mark.parametrize("function", WITH_SCALE)
+def test_float32_data_on_the_limits(function, limit, as_data):
+    data = as_data(np.array([0, limit, limit / 2, limit], np.float32))
+    expected = function([0, limit, limit / 2, limit], 0, limit)
+    result = function(data, 0, limit)
+    assert result == pytest.approx(expected, rel=1e-6)
+    assert is_python_number(result)
+    mirrored = as_data(np.array([0, -limit, -limit / 2, -limit], np.float32))
+    expected = function([0, -limit, -limit / 2, -limit], -limit, 0)
+    assert function(mirrored, -limit, 0) == pytest.approx(expected, rel=1e-6)
+
+
+@pytest.mark.parametrize("limit", [0.1, 0.7])
+def test_float32_data_that_is_all_on_a_limit(limit):
+    with pytest.warns(RuntimeWarning, match="scale_max"):
+        assert math.isnan(rv.relative_sd(np.full(4, limit, np.float32), 0, limit))
+
+
+@pytest.mark.parametrize("function", WITH_SCALE)
+def test_float32_data_outside_the_scale(function):
+    with pytest.raises(ValueError, match="must lie between"):
+        function(np.array([0, 0.05, 0.10001], np.float32), 0, 0.1)
