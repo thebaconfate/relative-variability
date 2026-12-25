@@ -13,4 +13,4 @@ def relative_range(
     max_range: float = maximum_range(
         statistics.mean(values), scale_min, scale_max, len(values)
     )
-    return relative(data_range(values), max_range)
+    return relative(data_range(values), max_range, values, scale_min, scale_max)

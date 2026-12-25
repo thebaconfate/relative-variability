@@ -4,7 +4,7 @@ This package is a Python implementation of the [relative variability package](ht
 
 Note that some of the functions are not literally translated from R to python but rather implemented in a way that is more pythonic. Some require fewer arguments, because they calculate the mean and the length from the given data. This is done to make the package more user-friendly and to reduce the need for input checking and error handling.
 
-Notte that not all functions have not been ported yet due to lack of time. Use this package at your own risk.
+All measures of the R package have been ported. Its internal helpers `tryAdd`, `bestDivision`, `updateUseFill` and `mostLeast` have not, because `maximum_mssd` finds the maximum in a simpler way. Use this package at your own risk.
 
 ## Scale limits
 
@@ -17,6 +17,10 @@ relative_sd([2, 2, 3, 2, 2, 2, 3, 2], scale_min=1, scale_max=7)  # 0.195
 ```
 
 Pass the lowest and highest values that were possible, not the lowest and highest values in your data. If the scale is open on one side, use `math.inf` or `-math.inf` for that side.
+
+## Missing values
+
+Missing values (`None` and `nan`) are ignored. For the MSSD and RMSSD they are gaps in the series: no successive difference is calculated across them, and the maximum takes them into account. This differs from `relativeMSSD` in R, which ignores the gaps when it calculates the maximum. `relativeRMSSD` in R doesn't, so in Python `relative_mssd` is always the square of `relative_rmssd`.
 
 ## Comparison with R
 

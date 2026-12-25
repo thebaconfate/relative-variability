@@ -47,6 +47,10 @@ FUNCTIONS = {
     "relative_sd": rv.relative_sd,
     "relative_iqr": rv.relative_iqr,
     "relative_range": rv.relative_range,
+    "maximum_mssd": rv.maximum_mssd,
+    "maximum_rmssd": rv.maximum_rmssd,
+    "relative_mssd": rv.relative_mssd,
+    "relative_rmssd": rv.relative_rmssd,
 }
 
 
@@ -66,4 +70,9 @@ def test_matches_r(case, name):
         result = FUNCTIONS[name](
             data, float(case["scale_min"]), float(case["scale_max"])
         )
-    assert result == pytest.approx(float(case[name]), rel=1e-9, abs=1e-9, nan_ok=True)
+    expected = float(case[name])
+    if name == "relative_mssd" and case["kind"] == "missing":
+        # R ignores the gaps in the maximum for relativeMSSD, but not for
+        # relativeRMSSD. The Python version never ignores them.
+        expected = float(case["relative_rmssd"]) ** 2
+    assert result == pytest.approx(expected, rel=1e-9, abs=1e-9, nan_ok=True)

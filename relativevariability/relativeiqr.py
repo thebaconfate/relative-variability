@@ -13,4 +13,4 @@ def relative_iqr(
     max_iqr: float = maximum_iqr(
         statistics.mean(values), scale_min, scale_max, len(values)
     )
-    return relative(iqr(values), max_iqr)
+    return relative(iqr(values), max_iqr, values, scale_min, scale_max)
