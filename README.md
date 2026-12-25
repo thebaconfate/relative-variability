@@ -1,4 +1,4 @@
-# Relative variability package [![tests](https://github.com/thebaconfate/relativevariability/actions/workflows/tests.yml/badge.svg)](https://github.com/thebaconfate/relativevariability/actions/workflows/tests.yml) [![codecov](https://codecov.io/gh/thebaconfate/relativevariability/graph/badge.svg?token=FCXBJ2ABKQ)](https://codecov.io/gh/thebaconfate/relativevariability)
+# Relative variability package [![tests](https://github.com/thebaconfate/relative-variability/actions/workflows/tests.yml/badge.svg)](https://github.com/thebaconfate/relative-variability/actions/workflows/tests.yml) [![codecov](https://codecov.io/gh/thebaconfate/relative-variability/graph/badge.svg?token=FCXBJ2ABKQ)](https://codecov.io/gh/thebaconfate/relative-variability)
 
 This package calculates the relative variability index of Mestdagh et al. (2018) in Python. See [Credits](#credits) for the paper and the original software.
 
@@ -7,7 +7,7 @@ It has all measures of the [R package](https://github.com/seanchrismurphy/relati
 ## Installation
 
 ```sh
-pip install git+https://github.com/thebaconfate/relativevariability
+pip install git+https://github.com/thebaconfate/relative-variability
 ```
 
 ## Scale limits
