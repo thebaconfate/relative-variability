@@ -1,6 +1,6 @@
 import pytest
 
-from relativevariability import relative_sd
+from relative_variability import relative_sd
 
 
 def test_relative_sd():

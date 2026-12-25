@@ -1,5 +1,5 @@
 [project]
-name = "relativevariability"
+name = "relative-variability"
 version = "2.0.0"
 description = "The relativeVariability package, a python based module based on https://github.com/seanchrismurphy/relativeVariability"
 authors = [{ name = "Gérard Lichtert", email = "gerard.lichtert@hotmail.com" }]

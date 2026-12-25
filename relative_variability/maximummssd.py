@@ -3,7 +3,7 @@ from itertools import pairwise
 
 import numpy as np
 
-from relativevariability.scale import (
+from relative_variability.scale import (
     Data,
     Number,
     mark_missing,

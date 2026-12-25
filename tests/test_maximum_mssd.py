@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from relativevariability import (
+from relative_variability import (
     maximum_mssd,
     maximum_rmssd,
     mssd,

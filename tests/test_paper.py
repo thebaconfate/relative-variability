@@ -7,7 +7,7 @@ import statistics
 
 import pytest
 
-from relativevariability import relative_rmssd, relative_sd
+from relative_variability import relative_rmssd, relative_sd
 
 
 def test_examples_of_the_authors():

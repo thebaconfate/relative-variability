@@ -1,6 +1,6 @@
 import statistics
 
-from relativevariability.scale import Data, Number, most_extreme, prepare, to_python
+from relative_variability.scale import Data, Number, most_extreme, prepare, to_python
 
 
 def maximum_var(data: Data, scale_min: Number, scale_max: Number) -> float:

@@ -1,6 +1,6 @@
 import math
 
-from relativevariability.scale import Data, drop_missing
+from relative_variability.scale import Data, drop_missing
 
 
 def ipr(data_list: Data, percentile_1: float, percentile_2: float) -> float:

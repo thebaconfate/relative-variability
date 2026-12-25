@@ -1,5 +1,5 @@
-from relativevariability.ipr import ipr
-from relativevariability.scale import Data
+from relative_variability.ipr import ipr
+from relative_variability.scale import Data
 
 
 def iqr(data: Data) -> float:

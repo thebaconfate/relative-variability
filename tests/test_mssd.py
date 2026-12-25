@@ -3,7 +3,7 @@ import math
 import numpy as np
 import pytest
 
-from relativevariability import mssd
+from relative_variability import mssd
 
 
 def test_mssd():

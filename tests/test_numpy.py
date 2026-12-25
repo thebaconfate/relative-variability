@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-import relativevariability as rv
+import relative_variability as rv
 
 # The sums and differences of these values don't fit in an np.int8.
 DATA = [-90, 80, 100, -20, 5, 60, -100]

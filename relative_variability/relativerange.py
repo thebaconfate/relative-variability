@@ -1,8 +1,8 @@
 import statistics
 
-from relativevariability.datarange import data_range
-from relativevariability.maximumrange import maximum_range
-from relativevariability.scale import Data, Number, prepare, relative
+from relative_variability.datarange import data_range
+from relative_variability.maximumrange import maximum_range
+from relative_variability.scale import Data, Number, prepare, relative
 
 
 def relative_range(data: Data, scale_min: Number, scale_max: Number) -> float:

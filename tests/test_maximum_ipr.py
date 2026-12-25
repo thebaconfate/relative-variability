@@ -3,7 +3,7 @@ import statistics
 
 import pytest
 
-from relativevariability import maximum_ipr
+from relative_variability import maximum_ipr
 
 
 def test_maximum_ipr():

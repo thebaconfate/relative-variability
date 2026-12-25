@@ -1,6 +1,6 @@
 import numpy as np
 
-from relativevariability.scale import Data, mark_missing
+from relative_variability.scale import Data, mark_missing
 
 
 def mssd(data_list: Data) -> float:

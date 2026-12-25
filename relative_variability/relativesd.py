@@ -1,7 +1,7 @@
 import statistics
 
-from relativevariability.maximumsd import maximum_sd
-from relativevariability.scale import Data, Number, prepare, relative
+from relative_variability.maximumsd import maximum_sd
+from relative_variability.scale import Data, Number, prepare, relative
 
 
 def relative_sd(data: Data, scale_min: Number, scale_max: Number) -> float:
