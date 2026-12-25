@@ -1,10 +1,10 @@
 def maximum_ipr(
-    data_mean: int | float,
-    data_min: int | float,
-    data_max: int | float,
+    data_mean: float,
+    data_min: float,
+    data_max: float,
     data_len: int,
-    percentile_1: int | float,
-    percentile_2: int | float,
+    percentile_1: float,
+    percentile_2: float,
 ) -> float:
     """Calculate the maximum Interpercentile Range (IPR) of a list of data. Returns the maximum possible value of the Interpercentile Range. Expects the mean of the data, the minimum of the data, the max of the data. The length of the data (which obviously must be a positive integer), and the two percentiles (which must be between 0 and 1)."""
     if data_mean == data_min or data_mean == data_max:

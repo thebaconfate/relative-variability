@@ -10,7 +10,7 @@ def drop_missing(data: Iterable[int | float | None]) -> list[int | float]:
 
 
 def prepare(
-    data: Iterable[int | float | None], scale_min: int | float, scale_max: int | float
+    data: Iterable[int | float | None], scale_min: float, scale_max: float
 ) -> list[int | float]:
     """Drop missing values and check that the rest fits the scale.
 

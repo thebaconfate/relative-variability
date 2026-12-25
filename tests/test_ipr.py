@@ -1,5 +1,6 @@
-from relativevariability import ipr
 import pytest
+
+from relativevariability import ipr
 
 
 def test_ipr():

@@ -6,7 +6,7 @@ from relativevariability.scale import prepare, relative
 
 
 def relative_range(
-    data: list[int | float], scale_min: int | float, scale_max: int | float
+    data: list[int | float], scale_min: float, scale_max: float
 ) -> float:
     """Calculate the range of the data relative to the maximum possible range given its mean, on a scale from scale_min to scale_max. Missing values are ignored."""
     values = prepare(data, scale_min, scale_max)
