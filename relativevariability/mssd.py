@@ -1,8 +1,7 @@
-from typing import Union
 import numpy as np
 
 
-def mssd(data_list: list[Union[int, float]]) -> float:
+def mssd(data_list: list[int | float]) -> float:
     """Calculate the Mean Squared Successive Differences (MSSD) of a list of data. Returns the average of the squared differences between successive data points."""
     if isinstance(data_list, list):
         data_list = [x if isinstance(x, (int, float)) else np.nan for x in data_list]

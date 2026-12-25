@@ -5,7 +5,7 @@ from relativevariability.scale import prepare
 
 
 def maximum_var(
-    data: list[int | float], scale_min: int | float, scale_max: int | float
+    data: list[int | float], scale_min: float, scale_max: float
 ) -> float:
     """Calculate the maximum possible variance of data with the same mean and length, on a scale from scale_min to scale_max. Missing values are ignored."""
     values = prepare(data, scale_min, scale_max)

@@ -1,7 +1,4 @@
-from typing import Union
-
-
-def mssd_parts(x_parts: list[list[Union[int, float]]]) -> dict[str, Union[int, float]]:
+def mssd_parts(x_parts: list[list[int | float]]) -> dict[str, int | float]:
     """Calculate the mean sum of squared differences for each part of the data. Expects a list of vectors."""
     n: int = 0
     output: float = 0.0

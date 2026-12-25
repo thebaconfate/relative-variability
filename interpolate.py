@@ -1,11 +1,9 @@
-from concurrent.futures import thread
-import datetime
-import statistics
-from scipy.optimize import minimize
-import math
-import random
-import sys
 import multiprocessing
+import random
+import statistics
+import sys
+
+from scipy.optimize import minimize
 
 
 def interpolate(data, margin=True):
