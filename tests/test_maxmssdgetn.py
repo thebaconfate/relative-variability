@@ -1,5 +1,6 @@
-from relativevariability import max_mssd_get_n
 import statistics
+
+from relativevariability import max_mssd_get_n
 
 
 def test_max_mssd_get_n_mean_equals_min():
