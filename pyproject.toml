@@ -1,7 +1,7 @@
 [project]
 name = "relative-variability"
 version = "2.1.0"
-description = "The relativeVariability package, a python based module based on https://github.com/seanchrismurphy/relativeVariability"
+description = "The relative variability index of Mestdagh et al. (2018): SD, variance, IQR, range, MSSD and RMSSD, corrected for the mean of bounded data"
 authors = [{ name = "Gérard Lichtert", email = "gerard.lichtert@hotmail.com" }]
 requires-python = ">=3.12,<4"
 readme = "README.md"
