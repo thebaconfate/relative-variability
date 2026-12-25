@@ -1,29 +1,16 @@
-import math
 import statistics
 
-from relativevariability.scale import Data, Number, prepare, to_python
+from relativevariability.scale import Data, Number, most_extreme, prepare, to_python
 
 
 def maximum_var(data: Data, scale_min: Number, scale_max: Number) -> float:
-    """Calculate the maximum possible variance of data with the same mean and length, on a scale from scale_min to scale_max. Missing values are ignored."""
+    """Calculate the maximum possible variance of data with the same mean and length, on a scale from scale_min to scale_max. Missing values are ignored.
+
+    The variance is highest when every value sits on one end of the scale, except for at most one value in between."""
     scale_min, scale_max = to_python(scale_min), to_python(scale_max)
     values = prepare(data, scale_min, scale_max)
-    data_mean: float = statistics.mean(values)
-    data_len: int = len(values)
-    if data_mean == scale_min or data_mean == scale_max:
+    if max(values) == scale_min or min(values) == scale_max:
         return 0
-    # Work from the end of the scale closest to 0, so that the other may be infinite.
-    if abs(scale_min) > abs(scale_max):
-        scale_min, scale_max = scale_max, scale_min
-    n_max: int = math.floor(
-        (data_len * data_mean - data_len * scale_min) / (scale_max - scale_min)
-    )
-    n_min: int = data_len - (1 + n_max)
-    if n_max == 0:
-        scale_max = 0
-    middle: float = data_len * data_mean - n_min * scale_min - n_max * scale_max
-    return (
-        n_min * (scale_min - data_mean) ** 2
-        + n_max * (scale_max - data_mean) ** 2
-        + (data_mean - middle) ** 2
-    ) / (data_len - 1)
+    n_high, high, middle = most_extreme(values, scale_min, scale_max)
+    n_low = len(values) - n_high - 1
+    return statistics.variance([0] * n_low + [middle] + [high] * n_high)

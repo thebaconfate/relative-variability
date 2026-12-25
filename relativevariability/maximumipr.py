@@ -17,24 +17,11 @@ def maximum_ipr(
     data_mean, data_min, data_max = map(to_python, (data_mean, data_min, data_max))
     percentile_1, percentile_2 = to_python(percentile_1), to_python(percentile_2)
     data_len = int(data_len)
-    if data_mean == data_min or data_mean == data_max:
-        return 0
-    if abs(data_min) > abs(data_max):
-        # Mirror the scale. The lower percentile then becomes the upper one.
-        data_mean, data_min, data_max = -data_mean, -data_max, -data_min
-        percentile_1, percentile_2 = (
-            data_len + 1 - percentile_2,
-            data_len + 1 - percentile_1,
-        )
-    if (
-        data_len * data_mean
-        < (percentile_2 - 1) * data_min + (data_len - percentile_2 + 1) * data_max
-    ):
-        return data_len * (data_mean - data_min) / (data_len - percentile_2 + 1)
-    elif (
-        data_len * data_mean
-        <= percentile_1 * data_min + (data_len - percentile_1) * data_max
-    ):
-        return data_max - data_min
-    else:
-        return data_len * (data_max - data_mean) / percentile_1
+    # Every value from the upper percentile on is at least the IPR above data_min.
+    # Together they can't be further above it than all the data is.
+    n_upper = data_len - percentile_2 + 1
+    limit_above_min = data_len * (data_mean - data_min) / n_upper
+    # In the same way, every value up to the lower percentile is below data_max.
+    n_lower = percentile_1
+    limit_below_max = data_len * (data_max - data_mean) / n_lower
+    return min(data_max - data_min, limit_above_min, limit_below_max)

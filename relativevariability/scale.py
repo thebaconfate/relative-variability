@@ -77,6 +77,23 @@ def prepare(data: Data, scale_min: Number, scale_max: Number) -> list[int | floa
     return values
 
 
+def most_extreme(
+    values: list[int | float], scale_min: float, scale_max: float
+) -> tuple[int, int | float, float]:
+    """Move the values as far apart as possible without changing their mean, so that at most one is not on an end of the scale.
+
+    Return the number of high values, the high value and the one in between. The other values are 0, because these are distances from an end of the scale that is finite."""
+    if math.isinf(scale_min):
+        total = math.fsum(scale_max - x for x in values)
+    else:
+        total = math.fsum(x - scale_min for x in values)
+    width = scale_max - scale_min
+    n_high = min(math.floor(total / width), len(values) - 1)
+    if n_high == 0:
+        width = 0  # No value is high, and the width may be infinite.
+    return n_high, width, total - n_high * width
+
+
 def relative(
     value: float,
     maximum: float,
