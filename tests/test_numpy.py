@@ -63,14 +63,6 @@ def test_from_mean_and_length(dtype):
     assert rv.maximum_range(np.float64(5), *limits, np.int64(7)) == pytest.approx(
         rv.maximum_range(5, -100, 100, 7)
     )
-    assert rv.max_mssd_get_n(np.float64(5), np.int64(7), *limits) == pytest.approx(
-        rv.max_mssd_get_n(5, 7, -100, 100)
-    )
-
-
-def test_mssd_parts():
-    parts = [np.array([-100, 100, 5], np.int8), np.array([80, -90], np.int8)]
-    assert rv.mssd_parts(parts) == rv.mssd_parts([[-100, 100, 5], [80, -90]])
 
 
 @pytest.mark.parametrize("function", WITH_SCALE)

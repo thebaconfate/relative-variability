@@ -3,7 +3,14 @@ from itertools import pairwise
 
 import numpy as np
 
-from relativevariability.scale import Data, Number, mark_missing, prepare, to_python
+from relativevariability.scale import (
+    Data,
+    Number,
+    mark_missing,
+    most_extreme,
+    prepare,
+    to_python,
+)
 
 LOW, HIGH, MIDDLE, GAP = range(4)
 
@@ -24,16 +31,8 @@ def maximum_mssd(data: Data, scale_min: Number, scale_max: Number) -> float:
     if max(values) == scale_min or min(values) == scale_max:
         return 0
 
-    # Only distances matter, so measure from an end of the scale that is finite.
-    if math.isinf(scale_min):
-        total = math.fsum(scale_max - x for x in values)
-    else:
-        total = math.fsum(x - scale_min for x in values)
-    width = scale_max - scale_min
-    n_high = min(math.floor(total / width), len(values) - 1)
-    if n_high == 0:
-        width = 0  # No value is high, and the width may be infinite.
-    level = {LOW: 0, HIGH: width, MIDDLE: total - n_high * width}
+    n_high, high, middle = most_extreme(values, scale_min, scale_max)
+    level = {LOW: 0, HIGH: high, MIDDLE: middle}
 
     # best[previous, m, h] is the highest sum of squared differences so far, after
     # placing m middle values (0 or 1) and h high values, where previous is the kind
