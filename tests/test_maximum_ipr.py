@@ -66,3 +66,14 @@ def test_case3():
         math.ceil(0.25 * len(vct)),
         math.ceil(0.75 * len(vct)),
     ) == pytest.approx(28803.666667)
+
+
+@pytest.mark.parametrize("percentiles", [(1, 3), (2, 4), (1, 4), (2, 3)])
+@pytest.mark.parametrize("scale_max", [4, math.inf])
+def test_mirrored_scale(percentiles, scale_max):
+    """Mirroring the data also mirrors the positions of the percentiles."""
+    low, high = percentiles
+    for data_mean in (0.25, 1, 2, 3, 3.75):
+        assert maximum_ipr(-data_mean, -scale_max, 0, 4, 5 - high, 5 - low) == (
+            pytest.approx(maximum_ipr(data_mean, 0, scale_max, 4, low, high))
+        )

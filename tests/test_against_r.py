@@ -54,6 +54,13 @@ FUNCTIONS = {
 }
 
 
+def r_maximum_iqr_is_wrong(case):
+    """R mirrors a scale whose minimum is furthest from 0, but not the positions of the percentiles. That matters if they aren't symmetric, which is when the length is a multiple of 4."""
+    _, data_len = summary([float(x) for x in case["data"].split()])
+    mirrored = abs(float(case["scale_min"])) > abs(float(case["scale_max"]))
+    return mirrored and data_len % 4 == 0
+
+
 def test_every_reference_column_is_tested():
     assert set(CASES[0]) - {"kind", "scale_min", "scale_max", "data"} == set(FUNCTIONS)
 
@@ -63,6 +70,8 @@ def test_every_reference_column_is_tested():
     "case", CASES, ids=[f"{i}-{case['kind']}" for i, case in enumerate(CASES)]
 )
 def test_matches_r(case, name):
+    if name in ("maximum_iqr", "relative_iqr") and r_maximum_iqr_is_wrong(case):
+        pytest.skip("R is wrong here, see test_properties.py and test_maximum_ipr.py")
     data = [float(x) for x in case["data"].split()]
     with warnings.catch_warnings():
         # Both versions warn when they return NaN.

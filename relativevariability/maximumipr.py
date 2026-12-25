@@ -20,7 +20,12 @@ def maximum_ipr(
     if data_mean == data_min or data_mean == data_max:
         return 0
     if abs(data_min) > abs(data_max):
+        # Mirror the scale. The lower percentile then becomes the upper one.
         data_mean, data_min, data_max = -data_mean, -data_max, -data_min
+        percentile_1, percentile_2 = (
+            data_len + 1 - percentile_2,
+            data_len + 1 - percentile_1,
+        )
     if (
         data_len * data_mean
         < (percentile_2 - 1) * data_min + (data_len - percentile_2 + 1) * data_max

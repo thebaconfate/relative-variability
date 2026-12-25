@@ -38,4 +38,6 @@ np.apply_along_axis(
 
 ## Comparison with R
 
+`relative_iqr`, `maximum_iqr` and `maximum_ipr` can differ from R if `scale_min` is further from 0 than `scale_max`, for example on a scale from -10 to 5. R then puts the percentiles in the wrong position, so its `relativeIQR` can be higher than 1.
+
 `tests/test_against_r.py` compares the functions with answers from the original R package, which are stored in `tests/r_reference/reference.csv`. You don't need R to run the tests. To add cases or functions, see `tests/r_reference/generate.R`.
