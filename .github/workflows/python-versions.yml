@@ -1,0 +1,48 @@
+name: new Python versions
+
+# Opens a pull request that adds a new Python version to the classifiers in
+# pyproject.toml, which are also the versions that tests.yml uses.
+on:
+  schedule:
+    - cron: "17 6 1 * *" # Every first day of the month.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Open a pull request for new versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          new="$(python3 .github/scripts/python_versions.py add)"
+          if [ -z "$new" ]; then
+            echo "There are no new versions."
+            exit 0
+          fi
+          branch="python-${new// /-}"
+          # This includes closed ones, so that closing one is enough to skip a version.
+          if [ "$(gh pr list --state all --head "$branch" --json number --jq length)" != 0 ]; then
+            echo "There already is a pull request for $new."
+            exit 0
+          fi
+          git push --force origin "HEAD:refs/heads/$branch"
+          # The rules for master require signed commits. GitHub signs this one,
+          # because it is made with the API.
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/pyproject.toml" \
+            -f message="Support Python $new" \
+            -f branch="$branch" \
+            -f sha="$(git rev-parse HEAD:pyproject.toml)" \
+            -f content="$(base64 -w0 pyproject.toml)" --silent
+          gh pr create --head "$branch" --title "Support Python $new" \
+            --body "Python $new is out. This adds it to the classifiers, so the tests use it too. Approve the workflow run to start the tests."
