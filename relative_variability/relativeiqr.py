@@ -1,8 +1,8 @@
 import statistics
 
-from relativevariability.iqr import iqr
-from relativevariability.maximumiqr import maximum_iqr
-from relativevariability.scale import Data, Number, prepare, relative
+from relative_variability.iqr import iqr
+from relative_variability.maximumiqr import maximum_iqr
+from relative_variability.scale import Data, Number, prepare, relative
 
 
 def relative_iqr(data: Data, scale_min: Number, scale_max: Number) -> float:

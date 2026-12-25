@@ -1,7 +1,7 @@
 import math
 
-from relativevariability.mssd import mssd
-from relativevariability.scale import Data
+from relative_variability.mssd import mssd
+from relative_variability.scale import Data
 
 
 def rmssd(data: Data) -> float:

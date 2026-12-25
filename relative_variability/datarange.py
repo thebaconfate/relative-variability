@@ -1,4 +1,4 @@
-from relativevariability.scale import Data, drop_missing
+from relative_variability.scale import Data, drop_missing
 
 
 def data_range(data: Data) -> float:

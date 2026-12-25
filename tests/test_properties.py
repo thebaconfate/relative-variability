@@ -6,7 +6,7 @@ import statistics
 
 import pytest
 
-from relativevariability import (
+from relative_variability import (
     data_range,
     iqr,
     maximum_iqr,

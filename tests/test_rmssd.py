@@ -1,4 +1,4 @@
-from relativevariability import rmssd
+from relative_variability import rmssd
 
 
 def test_rmssd():

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-import relativevariability as rv
+import relative_variability as rv
 
 REFERENCE = Path(__file__).parent / "r_reference" / "reference.csv"
 

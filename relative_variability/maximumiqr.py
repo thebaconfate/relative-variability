@@ -1,7 +1,7 @@
 import math
 
-from relativevariability.maximumipr import maximum_ipr
-from relativevariability.scale import Integer, Number
+from relative_variability.maximumipr import maximum_ipr
+from relative_variability.scale import Integer, Number
 
 
 def maximum_iqr(

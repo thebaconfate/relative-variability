@@ -1,7 +1,7 @@
 import math
 
-from relativevariability.maximumvar import maximum_var
-from relativevariability.scale import Data, Number
+from relative_variability.maximumvar import maximum_var
+from relative_variability.scale import Data, Number
 
 
 def maximum_sd(data: Data, scale_min: Number, scale_max: Number) -> float:

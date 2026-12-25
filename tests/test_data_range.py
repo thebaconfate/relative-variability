@@ -1,6 +1,6 @@
 import pytest
 
-from relativevariability import data_range
+from relative_variability import data_range
 
 
 def test_range():

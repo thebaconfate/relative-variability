@@ -1,6 +1,6 @@
 import pytest
 
-from relativevariability import maximum_sd
+from relative_variability import maximum_sd
 
 
 def test_maximum_sd():

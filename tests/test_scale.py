@@ -3,7 +3,7 @@ import math
 import numpy as np
 import pytest
 
-from relativevariability import (
+from relative_variability import (
     check_input,
     check_output,
     maximum_mssd,

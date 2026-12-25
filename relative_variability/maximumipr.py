@@ -1,4 +1,4 @@
-from relativevariability.scale import Integer, Number, to_python
+from relative_variability.scale import Integer, Number, to_python
 
 
 def maximum_ipr(

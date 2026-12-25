@@ -1,4 +1,4 @@
-# Relative variability package [![tests](https://github.com/thebaconfate/relativevariability/actions/workflows/tests.yml/badge.svg)](https://github.com/thebaconfate/relativevariability/actions/workflows/tests.yml) [![codecov](https://codecov.io/gh/thebaconfate/relativevariability/graph/badge.svg?token=FCXBJ2ABKQ)](https://codecov.io/gh/thebaconfate/relativevariability)
+# Relative variability package [![tests](https://github.com/thebaconfate/relative-variability/actions/workflows/tests.yml/badge.svg)](https://github.com/thebaconfate/relative-variability/actions/workflows/tests.yml) [![codecov](https://codecov.io/gh/thebaconfate/relative-variability/graph/badge.svg?token=FCXBJ2ABKQ)](https://codecov.io/gh/thebaconfate/relative-variability)
 
 This package calculates the relative variability index of Mestdagh et al. (2018) in Python. See [Credits](#credits) for the paper and the original software.
 
@@ -7,7 +7,7 @@ It has all measures of the [R package](https://github.com/seanchrismurphy/relati
 ## Installation
 
 ```sh
-pip install git+https://github.com/thebaconfate/relativevariability
+pip install git+https://github.com/thebaconfate/relative-variability
 ```
 
 ## Scale limits
@@ -15,7 +15,7 @@ pip install git+https://github.com/thebaconfate/relativevariability
 Relative variability compares the variability of your data with the highest variability that is possible given its mean. That depends on the scale you measured on, so the `relative_*` functions, `maximum_var` and `maximum_sd` need its limits:
 
 ```python
-from relativevariability import relative_sd
+from relative_variability import relative_sd
 
 relative_sd([2, 2, 3, 2, 2, 2, 3, 2], scale_min=1, scale_max=7)  # 0.195
 ```
@@ -32,7 +32,7 @@ The data can be a list, a tuple or a one-dimensional NumPy array, including a ma
 
 ```python
 import numpy as np
-from relativevariability import relative_sd
+from relative_variability import relative_sd
 
 data = np.array([[2, 3, 6, 5], [1, 7, 1, 4]])
 np.apply_along_axis(

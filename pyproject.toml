@@ -1,5 +1,5 @@
 [project]
-name = "relativevariability"
+name = "relative-variability"
 version = "2.0.0"
 description = "The relativeVariability package, a python based module based on https://github.com/seanchrismurphy/relativeVariability"
 authors = [{ name = "Gérard Lichtert", email = "gerard.lichtert@hotmail.com" }]
@@ -16,8 +16,8 @@ classifiers = [
 dependencies = ["numpy>=2.0.0,<3"]
 
 [project.urls]
-Repository = "https://github.com/thebaconfate/relativevariability"
-Issues = "https://github.com/thebaconfate/relativevariability/issues"
+Repository = "https://github.com/thebaconfate/relative-variability"
+Issues = "https://github.com/thebaconfate/relative-variability/issues"
 Paper = "https://doi.org/10.1037/met0000153"
 
 [dependency-groups]

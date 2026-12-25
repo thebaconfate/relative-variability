@@ -1,6 +1,6 @@
 import pytest
 
-from relativevariability import maximum_var
+from relative_variability import maximum_var
 
 
 def test_maxvar():

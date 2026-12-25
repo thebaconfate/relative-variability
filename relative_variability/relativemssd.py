@@ -1,6 +1,6 @@
-from relativevariability.maximummssd import maximum_mssd
-from relativevariability.mssd import mssd
-from relativevariability.scale import Data, Number, mark_missing, prepare, relative
+from relative_variability.maximummssd import maximum_mssd
+from relative_variability.mssd import mssd
+from relative_variability.scale import Data, Number, mark_missing, prepare, relative
 
 
 def relative_mssd(data: Data, scale_min: Number, scale_max: Number) -> float:

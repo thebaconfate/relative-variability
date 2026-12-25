@@ -1,4 +1,4 @@
-from relativevariability import ipr, iqr
+from relative_variability import ipr, iqr
 
 
 def test_iqr():
