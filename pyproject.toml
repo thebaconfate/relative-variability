@@ -24,7 +24,7 @@ Paper = "https://doi.org/10.1037/met0000153"
 [dependency-groups]
 dev = [
     "pytest>=9.0.3,<10",
-    "pytest-cov>=5.0.0,<6",
+    "pytest-cov>=5.0.0,<8",
     "ruff>=0.17.8",
 ]
 
