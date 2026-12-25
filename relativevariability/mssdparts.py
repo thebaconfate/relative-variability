@@ -1,10 +1,14 @@
-def mssd_parts(x_parts: list[list[int | float]]) -> dict[str, int | float]:
+from collections.abc import Iterable
+
+from relativevariability.scale import Data, mark_missing
+
+
+def mssd_parts(x_parts: Iterable[Data]) -> dict[str, int | float]:
     """Calculate the mean sum of squared differences for each part of the data. Expects a list of vectors."""
     n: int = 0
     output: float = 0.0
-    for i in range(len(x_parts)):
-        if len(x_parts[i]) > 1:
-            for j in range(len(x_parts[i]) - 1):
-                output += (x_parts[i][j + 1] - x_parts[i][j]) ** 2
-                n += 1
+    for part in map(mark_missing, x_parts):
+        for i in range(len(part) - 1):
+            output += (part[i + 1] - part[i]) ** 2
+            n += 1
     return {"mssdSum": output, "numberOfDifs": n, "mssdMean": output / n}

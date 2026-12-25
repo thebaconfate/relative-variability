@@ -3,24 +3,40 @@ import statistics
 import warnings
 from collections.abc import Iterable
 from pathlib import Path
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
 
 PACKAGE = str(Path(__file__).parent)
 
-
-def mark_missing(data: Iterable[int | float | None]) -> list[int | float]:
-    """Return the data as a list in which every missing value (None or NaN) is NaN."""
-    values = data.tolist() if hasattr(data, "tolist") else data
-    return [math.nan if x is None else x for x in values]
+type Integer = int | np.integer[Any]
+type Number = float | np.number[Any]
+type Data = Iterable[Number | None] | npt.NDArray[np.number[Any]]
 
 
-def drop_missing(data: Iterable[int | float | None]) -> list[int | float]:
+def to_python(number: Number) -> int | float:
+    """Return a NumPy number as a Python number, which can't overflow like np.int8."""
+    return number.item() if isinstance(number, np.generic) else number
+
+
+def mark_missing(data: Data) -> list[int | float]:
+    """Return the data as a list of Python numbers in which every missing value (None or NaN) is NaN."""
+    if getattr(data, "ndim", 1) != 1:
+        raise ValueError(
+            "Data must be one-dimensional. Use numpy.apply_along_axis for the rows or columns of an array."
+        )
+    values = data.tolist() if isinstance(data, np.ndarray) else data
+    # math.isnan raises a TypeError for anything that isn't a number, such as text.
+    return [math.nan if x is None or math.isnan(x) else to_python(x) for x in values]
+
+
+def drop_missing(data: Data) -> list[int | float]:
     """Return the data as a list without its missing values (None and NaN)."""
     return [x for x in mark_missing(data) if not math.isnan(x)]
 
 
-def check_input(
-    data: Iterable[int | float | None], scale_min: float, scale_max: float
-) -> None:
+def check_input(data: Data, scale_min: Number, scale_max: Number) -> None:
     """Raise a ValueError if the scale is invalid or if the data doesn't fit on it. Missing values are ignored.
 
     scale_min and scale_max are the lowest and highest values the measurement could take, not the lowest and highest values that were observed. One of them may be infinite."""
@@ -36,9 +52,7 @@ def check_input(
         )
 
 
-def check_output(
-    data_mean: float, scale_min: float, scale_max: float
-) -> None:
+def check_output(data_mean: Number, scale_min: Number, scale_max: Number) -> None:
     """Warn that a relative variability is NaN, and explain why. Only call this when it is."""
     if math.isnan(data_mean):
         reason = " There are no non-missing values."
@@ -54,9 +68,7 @@ def check_output(
     )
 
 
-def prepare(
-    data: Iterable[int | float | None], scale_min: float, scale_max: float
-) -> list[int | float]:
+def prepare(data: Data, scale_min: Number, scale_max: Number) -> list[int | float]:
     """Drop missing values and check that the rest fits the scale. See check_input."""
     values = drop_missing(data)
     check_input(values, scale_min, scale_max)
@@ -69,8 +81,8 @@ def relative(
     value: float,
     maximum: float,
     values: list[int | float],
-    scale_min: float,
-    scale_max: float,
+    scale_min: Number,
+    scale_max: Number,
 ) -> float:
     """Divide a variability by its maximum. Returns NaN with a warning if the maximum is 0, which happens when every value sits on the same end of the scale."""
     if maximum == 0:

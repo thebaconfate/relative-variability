@@ -1,12 +1,10 @@
 import statistics
 
 from relativevariability.maximumvar import maximum_var
-from relativevariability.scale import prepare, relative
+from relativevariability.scale import Data, Number, prepare, relative
 
 
-def relative_var(
-    data: list[int | float], scale_min: float, scale_max: float
-) -> float:
+def relative_var(data: Data, scale_min: Number, scale_max: Number) -> float:
     """Calculate the variance of the data relative to the maximum possible variance given its mean, on a scale from scale_min to scale_max. Missing values are ignored."""
     values = prepare(data, scale_min, scale_max)
     max_var: float = maximum_var(values, scale_min, scale_max)
