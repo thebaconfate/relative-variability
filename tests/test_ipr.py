@@ -1,6 +1,8 @@
+import math
+
 import pytest
 
-from relative_variability import ipr
+from relative_variability import ipr, iqr
 
 
 def test_ipr():
@@ -51,3 +53,11 @@ def test_every_whole_percentile():
             # Whole numbers only, so nothing is rounded.
             position = max(1, -(-percent * data_len // 100))
             assert ipr(range(1, data_len + 1), 0, percent / 100) == position - 1
+
+
+@pytest.mark.parametrize("data_list", [[], [None, math.nan]])
+def test_no_data(data_list):
+    with pytest.raises(ValueError, match="at least 1"):
+        ipr(data_list, 0.25, 0.75)
+    with pytest.raises(ValueError, match="at least 1"):
+        iqr(data_list)

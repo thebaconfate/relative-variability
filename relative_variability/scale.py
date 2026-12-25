@@ -57,7 +57,7 @@ def drop_missing(data: Data, limits: tuple[Number, ...] = ()) -> list[int | floa
 def check_input(data: Data, scale_min: Number, scale_max: Number) -> None:
     """Raise a ValueError if the scale is invalid or if the data doesn't fit on it. Missing values are ignored.
 
-    scale_min and scale_max are the lowest and highest values the measurement could take, not the lowest and highest values that were observed. One of them may be infinite."""
+    scale_min and scale_max are the lowest and highest values the measurement could take, not the lowest and highest values that were observed. One of them may be infinite, but the data may not."""
     if math.isnan(scale_min) or math.isnan(scale_max):
         raise ValueError("scale_min and scale_max must be numbers.")
     if scale_min >= scale_max:
@@ -65,6 +65,8 @@ def check_input(data: Data, scale_min: Number, scale_max: Number) -> None:
     if math.isinf(scale_min) and math.isinf(scale_max):
         raise ValueError("At least one of scale_min and scale_max must be finite.")
     values = drop_missing(data, (scale_min, scale_max))
+    if any(math.isinf(x) for x in values):
+        raise ValueError("Data must be finite, even if the scale is not.")
     if any(x < scale_min or x > scale_max for x in values):
         raise ValueError(
             f"Data must lie between scale_min ({scale_min}) and scale_max ({scale_max})."
