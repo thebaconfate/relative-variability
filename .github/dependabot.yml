@@ -4,5 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    allow:
-      - dependency-name: ruff
+    # Only change pyproject.toml if it doesn't allow the new version, so that users
+    # of this package can keep using older versions of NumPy.
+    versioning-strategy: increase-if-necessary
+    groups:
+      development:
+        dependency-type: development
