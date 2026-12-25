@@ -13,7 +13,8 @@ def ipr(data_list: Data, percentile_1: float, percentile_2: float) -> float:
         percentile_2 = tmp
     data_list = drop_missing(data_list)
     data_len: int = len(data_list)
-    percentile_1_idx: int = max(0, math.ceil(percentile_1 * data_len) - 1)
-    percentile_2_idx: int = max(0, math.ceil(percentile_2 * data_len) - 1)
+    # Without rounding, 0.07 * 100 is 7.000000000000001, which would become 8.
+    percentile_1_idx: int = max(0, math.ceil(round(percentile_1 * data_len, 9)) - 1)
+    percentile_2_idx: int = max(0, math.ceil(round(percentile_2 * data_len, 9)) - 1)
     sorted_data: list[int | float] = sorted(data_list)
     return sorted_data[percentile_2_idx] - sorted_data[percentile_1_idx]
