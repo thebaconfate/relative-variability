@@ -22,7 +22,7 @@ def maximum_mssd(data: Data, scale_min: Number, scale_max: Number) -> float:
 
     The MSSD is highest when every value sits on one end of the scale, except for at most one value in between. The mean determines how many values sit on each end, so only their order is left to find. This goes through the series once and tracks the best sum so far for every number of high values used. The time it takes grows with the square of the length of the data."""
     scale_min, scale_max = to_python(scale_min), to_python(scale_max)
-    series = mark_missing(data)
+    series = mark_missing(data, (scale_min, scale_max))
     values = prepare(series, scale_min, scale_max)
     present = [not math.isnan(x) for x in series]
     pairs = sum(a and b for a, b in pairwise(present))

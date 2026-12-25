@@ -3,7 +3,7 @@ import math
 import numpy as np
 import pytest
 
-from relative_variability import mssd
+from relative_variability import mssd, rmssd
 
 
 def test_mssd():
@@ -28,3 +28,10 @@ def test_mssd_numpy_numbers():
 def test_mssd_error():
     with pytest.raises(TypeError):
         mssd("string")
+
+
+@pytest.mark.parametrize("function", [mssd, rmssd])
+@pytest.mark.parametrize("data", [[], [3], [1, None, 2], [math.nan, math.nan]])
+def test_no_successive_values(function, data):
+    with pytest.raises(ValueError, match="successive"):
+        function(data)

@@ -1,6 +1,8 @@
+import math
+
 import pytest
 
-from relative_variability import ipr
+from relative_variability import ipr, iqr
 
 
 def test_ipr():
@@ -36,3 +38,26 @@ def test_ipr_inverted_percentiles():
 def test_ipr_fail():
     with pytest.raises(ValueError):
         ipr(data_list=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], percentile_1=-1, percentile_2=1)
+
+
+def test_ipr_rounding():
+    """0.07 * 100 is 7.000000000000001 and 0.55 * 100 is 55.00000000000001."""
+    data_list = range(1, 101)
+    assert ipr(data_list, 0.07, 0.5) == 50 - 7
+    assert ipr(data_list, 0, 0.55) == 55 - 1
+
+
+def test_every_whole_percentile():
+    for data_len in range(2, 201):
+        for percent in range(101):
+            # Whole numbers only, so nothing is rounded.
+            position = max(1, -(-percent * data_len // 100))
+            assert ipr(range(1, data_len + 1), 0, percent / 100) == position - 1
+
+
+@pytest.mark.parametrize("data_list", [[], [None, math.nan]])
+def test_no_data(data_list):
+    with pytest.raises(ValueError, match="at least 1"):
+        ipr(data_list, 0.25, 0.75)
+    with pytest.raises(ValueError, match="at least 1"):
+        iqr(data_list)

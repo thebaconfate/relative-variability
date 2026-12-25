@@ -97,3 +97,14 @@ def test_check_input():
 def test_check_output(data_mean, reason):
     with pytest.warns(RuntimeWarning, match=reason):
         check_output(data_mean, 1, 7)
+
+
+@pytest.mark.parametrize("function", ALL)
+@pytest.mark.parametrize(
+    "data, scale_min, scale_max",
+    [([1, 2, 3, math.inf], 0, math.inf), ([-math.inf, -3, -2, -1], -math.inf, 0)],
+)
+def test_infinite_data(function, data, scale_min, scale_max):
+    """A limit can be infinite, but a measurement can't."""
+    with pytest.raises(ValueError, match="Data must be finite"):
+        function(data, scale_min, scale_max)

@@ -45,6 +45,10 @@ np.apply_along_axis(
 
 `relative_iqr`, `maximum_iqr` and `maximum_ipr` can differ from R if `scale_min` is further from 0 than `scale_max`, for example on a scale from -10 to 5. R then puts the percentiles in the wrong position, so its `relativeIQR` can be higher than 1.
 
+`ipr` can also differ from R for a few percentiles, such as 0.07 with 100 values. R then takes the next value, because 0.07 * 100 is slightly higher than 7 on a computer.
+
+R returns `NaN` or a meaningless number for some invalid input, such as an MSSD without successive values or a mean outside the scale. These functions raise a `ValueError` instead.
+
 `tests/test_against_r.py` compares the functions with answers from the original R package, which are stored in `tests/r_reference/reference.csv`. You don't need R to run the tests. To add cases or functions, see `tests/r_reference/generate.R`.
 
 ## Credits
