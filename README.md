@@ -7,9 +7,9 @@ It has all measures of the [R package](https://github.com/seanchrismurphy/relati
 ## Installation
 
 ```sh
-pip install git+https://github.com/thebaconfate/relative-variability@v2.0.0
+pip install git+https://github.com/thebaconfate/relative-variability@v2.1.0
 ```
-See the releases for the latest version. Leave out @v2.0.0 to install the newest code from master, which may not be released yet.
+See the releases for the latest version. Leave out @v2.1.0 to install the newest code from master, which may not be released yet.
 
 ## Scale limits
 
