@@ -7,9 +7,12 @@ updates:
     # Only change pyproject.toml if it doesn't allow the new version, so that users
     # of this package can keep using older versions of NumPy.
     versioning-strategy: increase-if-necessary
+    # Major versions get their own pull request, because those aren't merged
+    # automatically. See workflows/dependabot-auto-merge.yml.
     groups:
       development:
         dependency-type: development
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -18,3 +21,4 @@ updates:
       actions:
         patterns:
           - "*"
+        update-types: [minor, patch]
