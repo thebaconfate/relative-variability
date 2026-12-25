@@ -1,10 +1,14 @@
 # Relative variability package [![tests](https://github.com/thebaconfate/relativevariability/actions/workflows/tests.yml/badge.svg)](https://github.com/thebaconfate/relativevariability/actions/workflows/tests.yml) [![codecov](https://codecov.io/gh/thebaconfate/relativevariability/graph/badge.svg?token=FCXBJ2ABKQ)](https://codecov.io/gh/thebaconfate/relativevariability)
 
-This package is a Python implementation of the [relative variability package](https://github.com/seanchrismurphy/relativeVariability) written in R. The original package was published [here](https://ppw.kuleuven.be/okp/software/relative_variability/) by Mestdagh et al, accompanying [this](https://ppw.kuleuven.be/okp/software/relative_variability/) paper.
+This package calculates the relative variability index of Mestdagh et al. (2018) in Python. See [Credits](#credits) for the paper and the original software.
 
-Note that some of the functions are not literally translated from R to python but rather implemented in a way that is more pythonic. Some require fewer arguments, because they calculate the mean and the length from the given data. This is done to make the package more user-friendly and to reduce the need for input checking and error handling.
+It has all measures of the [R package](https://github.com/seanchrismurphy/relativeVariability), but it is not a literal translation. Some functions require fewer arguments, because they calculate the mean and the length from the given data. The internal helpers of the R package are left out. Use this package at your own risk.
 
-All measures of the R package have been ported. Its internal helpers `tryAdd`, `bestDivision`, `updateUseFill` and `mostLeast` have not, because `maximum_mssd` finds the maximum in a simpler way. Use this package at your own risk.
+## Installation
+
+```sh
+pip install git+https://github.com/thebaconfate/relativevariability
+```
 
 ## Scale limits
 
@@ -41,3 +45,15 @@ np.apply_along_axis(
 `relative_iqr`, `maximum_iqr` and `maximum_ipr` can differ from R if `scale_min` is further from 0 than `scale_max`, for example on a scale from -10 to 5. R then puts the percentiles in the wrong position, so its `relativeIQR` can be higher than 1.
 
 `tests/test_against_r.py` compares the functions with answers from the original R package, which are stored in `tests/r_reference/reference.csv`. You don't need R to run the tests. To add cases or functions, see `tests/r_reference/generate.R`.
+
+## Credits
+
+The method is described in:
+
+> Mestdagh, M., Pe, M., Pestman, W., Verdonck, S., Kuppens, P., & Tuerlinckx, F. (2018). Sidelining the mean: The relative variability index as a generic mean-corrected variability measure for bounded variables. *Psychological Methods, 23*(4), 690–707. https://doi.org/10.1037/met0000153
+
+The authors published [software for R and MATLAB](https://ppw.kuleuven.be/okp/software/relative_variability/) with the paper. This package started as a port of the [R package](https://github.com/seanchrismurphy/relativeVariability) that Sean Murphy based on it.
+
+## License
+
+MIT, see [LICENSE](LICENSE), which also has the license of the R package.
